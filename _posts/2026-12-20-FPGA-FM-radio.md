@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Test post 
-excerpt: Pee pee poo poo
+title: FPGA FM radio
+excerpt: Receiving FM radio stations on an FPGA
 ---
 ![](/images/404.jpg)
 
