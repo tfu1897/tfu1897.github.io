@@ -15,6 +15,11 @@ layout: default
 <div class="posts">
   {% for post in paginator.posts %}
     <article class="post">
+      {% if post.image %}
+      <a href="{{ site.baseurl }}{{ post.url }}" class="post-image">
+        <img src="{{ post.image | relative_url }}" alt="{{ post.image_alt | default: post.title }}" loading="lazy" />
+      </a>
+      {% endif %}
       <a href="{{ site.baseurl }}{{ post.url }}">
         <h1>{{ post.title }}</h1>
 
