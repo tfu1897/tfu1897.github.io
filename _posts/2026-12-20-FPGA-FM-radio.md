@@ -9,3 +9,8 @@ I've recently been interested in digital signal processing and how FPGAs fit int
 
 ## Overview
 ![](/images/Diagram.png)
+The system has 3 main parts:
+-Analog front end
+-FPGA that does digital processing
+-Speaker output
+
