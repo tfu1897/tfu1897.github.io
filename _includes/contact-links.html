@@ -1,0 +1,5 @@
+<div class="contact-links">
+  {% if site.contact.email %}<a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>{% endif %}
+  {% if site.contact.linkedin %}<a href="{{ site.contact.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+  {% if site.contact.phone %}<a href="tel:+1{{ site.contact.phone | remove: '-' }}">{{ site.contact.phone }}</a>{% endif %}
+</div>
