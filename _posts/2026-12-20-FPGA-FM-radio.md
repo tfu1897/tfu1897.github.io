@@ -8,5 +8,4 @@ excerpt: Pee pee poo poo
 I've recently been interested in digital signal processing and how FPGAs fit into that area, so I built this project to learn more about it. I demodulated FM broadcasts and played the audio in real time using an FPGA.
 
 ## Overview
-pee
-poo
+![](/images/Diagram.png)
