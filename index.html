@@ -2,6 +2,16 @@
 layout: default
 ---
 
+{% if paginator.page == 1 %}
+<section class="page about">
+  <h1>About</h1>
+  <div class="entry">
+    {% capture about %}{% include about.md %}{% endcapture %}
+    {{ about | markdownify }}
+  </div>
+</section>
+{% endif %}
+
 <div class="posts">
   {% for post in paginator.posts %}
     <article class="post">
