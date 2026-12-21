@@ -4,7 +4,6 @@ title: FPGA FM radio
 excerpt: Receiving FM radio stations on an FPGA
 image: /images/radio.png
 ---
-![](/images/radio.png)
 
 I've recently been interested in digital signal processing and how FPGAs fit into that area, so I built this project to learn more about it. I demodulated FM broadcasts and played the audio in real time using an FPGA, and can change stations using the buttons.  All the project files are [here](https://github.com/tf2029/FPGA-FM-radio).
 
