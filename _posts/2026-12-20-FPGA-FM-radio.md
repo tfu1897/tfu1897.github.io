@@ -1,6 +1,6 @@
 ---
 layout: post
-title: FPGA FM radio - Demodulating FM Broadcasts on an FPGA
+title: FPGA FM radio - Demodulating FM Broadcasts 
 image: /images/IQplane.png
 ---
 
