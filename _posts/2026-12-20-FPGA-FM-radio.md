@@ -1,11 +1,10 @@
 ---
 layout: post
-title: FPGA FM radio
-excerpt: Receiving FM radio stations on an FPGA
+title: FPGA FM radio - Demodulating FM Broadcasts on an FPGA
 image: /images/IQplane.png
 ---
 ![](/images/radio.png)
-I've recently been interested in digital signal processing and how FPGAs fit into that area, so I built this project to learn more about it. I demodulated FM broadcasts and played the audio in real time using an FPGA, and can change stations using the buttons.  All the project files are [here](https://github.com/tf2029/FPGA-FM-radio).
+I've recently been interested in digital signal processing and how FPGAs fit into that area, so I built this project to learn more about it. It demodulates FM broadcasts and plays the audio in real time using an FPGA, and can change stations using the buttons.  All the project files are [here](https://github.com/tf2029/FPGA-FM-radio).
 
 <iframe src="https://www.youtube.com/embed/HT5IvAEsgtI" title="FPGA FM radio demo" style="width: 100%; aspect-ratio: 16 / 9; border: 0;" allowfullscreen></iframe>
 
@@ -54,7 +53,7 @@ I used MATLAB and Simulink to design and simulate the system, and I used HDL cod
 In the design all the discrete-time filters are pipelined for better throughput and the design runs at 80 MHz with a WNS of 0.210 ns.  Before pipelining, my design wasn't even close to reaching 80 MHz with a WNS of 200 ns, so pipelining was very necessary here.  
 ### Quadrature Mixer
 ![](/images/Mixer.png)
-The quadrature mixer calculates I and Q from the incoming signal.  It uses a phase accumulator that steps a certain value depending on what station you want to tune to, every clock cycle.  For example if you want to tune to 100 MHz, using an 80 MHz clock, it would increment (100/80) - 1 or 0.25 radians per cycle.  The phase accumulator wraps from 0 - 2π radians so it doesn't go forever.  Then the phase accumulator is fed into a lookup table for sine and cosine, to generate an approximate sine and cosine waves. Next, the digital signal is multiplied by -cosine and sine, to get I and Q respectively.  However, instead of 1 and 0, 1 and -1 is used so the average value is 0, which removes DC bias from the signal.  Instead using multipliers, it uses a switch because multiplying by 1 or -1 either keeps the same number or flips the sign.  
+The quadrature mixer calculates I and Q from the incoming signal.  It uses a phase accumulator that steps a certain value depending on what station you want to tune to, every clock cycle.  For example if you want to tune to 100 MHz, using an 80 MHz clock, it would increment (100/80) - 1 or 0.25 radians per cycle.  The phase accumulator wraps from 0 - 2π radians so it doesn't go forever.  Then the phase accumulator is fed into a lookup table for sine and cosine, to generate approximate sine and cosine waves. Next, the digital signal is multiplied by -cosine and sine, to get I and Q respectively.  However, instead of 1 and 0, 1 and -1 is used so the average value is 0, which removes DC bias from the signal.  Instead using multipliers, it uses a switch because multiplying by 1 or -1 either keeps the same number or flips the sign.  
 ### Decimator
 ![](/images/decimator.png)
 The decimator uses a 128 tap, 1 stage CIC filter, and a Hamming FIR lowpass filter to process the I and Q signals. The CIC filter adds the past 128 samples and outputs the result every 128 samples, downsampling the sampling frequency from 80 MHz to 625 kHz.  Next, the CIC output is divided by 128 to get the average value of the last 128 samples, so its similar to a moving average filter.  I used a shortcut where dividing by 128 is a arithmetic shift in binary, which saves a lot of resources.  Lastly, the signal goes through a lowpass filter with a cutoff of 110 kHz.  FM stations in the US broadcast with +/-75 kHz frequency deviation, but sidebands can extend up to +/-180 kHz, so a 110 kHz cutoff preserves the main sidebands.  
