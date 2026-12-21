@@ -2,10 +2,12 @@
 layout: post
 title: FPGA FM radio
 excerpt: Receiving FM radio stations on an FPGA
-image: /images/radio.png
+image: /images/cropped.png
 ---
-
+![](/images/radio.png)
 I've recently been interested in digital signal processing and how FPGAs fit into that area, so I built this project to learn more about it. I demodulated FM broadcasts and played the audio in real time using an FPGA, and can change stations using the buttons.  All the project files are [here](https://github.com/tf2029/FPGA-FM-radio).
+
+<iframe src="https://www.youtube.com/embed/HT5IvAEsgtI" title="FPGA FM radio demo" style="width: 100%; aspect-ratio: 16 / 9; border: 0;" allowfullscreen></iframe>
 
 ## Skills used
 - MATLAB and Simulink
@@ -59,7 +61,7 @@ The decimator uses a 128 tap, 1 stage CIC filter, and a Hamming FIR lowpass filt
 ### Demodulation Using Phase and Derivative
 ![](/images/demod.png)
 
-I used this well known algorithm to demodulate the FM signal.  atan2(Q,I) was calculated using CORDIC, which is an algorithm that uses only addition and bit shifts, making it very fast on FPGA. The resulting phase also has to be unwrapped, which converts a wrapped phase between -π and π into a smooth continuous phase.  Lastly, the derivative is calculated using a FIR difference filter and the gain is applied, resulting in a noisy audio signal. I suspect the audio signal was very noisy because the 1 bit ADC produces very sharp transitions, making the derivative unstable at those transitions.
+I used this well known algorithm to demodulate the FM signal.  atan2(Q,I) was calculated using CORDIC, which is an algorithm that uses only addition and bit shifts, making it very fast on FPGAs. The resulting phase also has to be unwrapped, which converts a wrapped phase between -π and π into a smooth continuous phase.  Lastly, the derivative is calculated using a FIR difference filter and the gain is applied, resulting in the demodulated signal. I suspect the audio signal was very noisy because the 1 bit ADC produces very sharp transitions, making the derivative unstable at those transitions.
 
 ### Output Filtering
 ![](/images/audio.png)
