@@ -33,12 +33,10 @@ The analog front end consists:
 Normally in a system like this you would use an ADC to digitize the RF signal. However ADC chips are expensive and would have added a lot of complexity. The FPGA's LVDS (differential signal) pins connect to a high speed comparator that behaves like a 1-bit ADC. It takes two differential signals as input, and outputs 1 or 0 depending on which signal has higher voltage.  This solution works for FM demodulation because it conserves the frequency of the signal. 
 ![](/images/lvds.png)
 
-### Bandpass filter
+### Bandpass Undersampling
 In this design I sampled at 80 MHz, which is undersampling the 88-108 MHz FM band.  At 80 MHz, the FM band fits into the 3rd Nyquist zone at 80-120 MHz.  For example, a 100 MHz signal sampled at 80 MHz will "fold" to 20 MHz, which falls below 40 MHz, so it satisfies sampling theorem. To achieve this, a bandpass filter is needed to stop the signals outside the FM band, or else they will interfere with the folded signal.  The filter also reduces other strong signals like AM radio or cellular towers.
-### Amplifier
-Because the signal from the antenna might be too weak for the FPGA input to detect, I used a 20 dB amplifier to boost the signal.  
-### Balun
-I designed a custom PCB in KiCad to hold the balun and plug into one of the FPGA PMOD connectors.  The balun converts an unbalanced RF signal into a balanced signal, which connects to a pair of LVDS pins on the FPGA. The PCB also adds a +1.25V DC bias to protect the pins from negative voltage.  There's also an RF limiter for extra protection.
+
+To use this method, I also needed to convert the signal to a differential signal. I designed a custom PCB in KiCad to hold the balun which plugs into one of the FPGA PMOD connectors.  The balun converts an unbalanced signal into a balanced signal, which connects to a pair of LVDS pins on the FPGA. The circuit also adds a +1.25V DC bias to protect the pins from negative voltage, with an RF limiter for extra protection.
 
 ## Digital Signal Processing
 I used MATLAB and Simulink to design and simulate the system, and I used HDL coder which implements DSP blocks in HDL. Here's how the system works:
