@@ -70,5 +70,5 @@ The signal is still very noisy after demodulating, so some more filtering is nee
 The FPGA board I used doesn't have a DAC, so the only way to get the audio out is modulating it with a PWM signal.  A 312.5 kHZ PWM signal is generated, well above 48 kHz, and the duty cycle of the wave is scaled depending on the amplitude of the audio signal.  On the outside of the FPGA, I built a simple RC lowpass filter with a cutoff of 23 kHz to smooth out the PWM pulses.  FINALLY, the signal goes through a simple amplifier I built with an LM386 and speaker and plays the audio out loud.
 
 ## Conclusion
-I was able to receive stations up to 30 miles away with this setup, and it works beautifully with nearby stations with crystal clear audio.  I think the system is held back by the analog parts, especially the audio amplifier, so in the future I would like to improve it.  This project was a great introduction to DSP on FPGAs, and I learned a lot about both.
+I was able to receive stations up to 30 miles away with this setup, and it works beautifully with nearby stations with crystal clear audio.  I think the system is held back by the analog parts, especially the audio amplifier and the antenna, so in the future I would like to improve them.  This project was a great introduction to DSP on FPGAs, and I learned a lot about both.
 
