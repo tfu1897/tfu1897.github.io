@@ -34,7 +34,7 @@ The quadrature mixer calculates I and Q from the incoming signal.  It uses a pha
 ![](/images/Mixer.png)
 ### Decimator
 The decimator uses a 128 tap, 1 stage, CIC filter, and a Hamming FIR lowpass filter to clean up the I and Q signals and switch to a lower sampling frequency. The CIC filter adds the past 128 samples and outputs the result every 128 samples, downsampling the sampling frequency from 80 MHz to 625 kHz.  Next, the CIC output is divided by 128 to get the average value of the last 128 samples, so its similar to a moving average filter.  I used a shortcut where dividing by 128 is a right arithmetic shift by 7 because 128 is a power of 2.  Lastly, the signal goes through a Hamming lowpass filter with a cutoff of 110 kHz.  FM stations in the US broadcast with +/-75 kHz frequency deviation, but sidebands can extend up to +/-180 kHz, so a 110 kHz cutoff preserves the main sidebands.
-
+![](/images/decimator.png)
 ### Demodulation Using Phase and Derivative
 ### Audio Output
 ##Extra: Speaker and Amplifier
