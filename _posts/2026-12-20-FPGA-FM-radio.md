@@ -3,13 +3,12 @@ layout: post
 title: FPGA FM radio - Demodulating FM Broadcasts 
 image: /images/IQplane.png
 ---
-## Summary
 - Demodulates FM broadcasts from 88-108 MHz and plays the audio in real time, and can change stations
 - Eliminated need for high speed ADC with 1-bit direct RF sampling using the FPGA’s differential signaling comparator
 - DSP datapath on FPGA runs at 80 MHz using pipelining
-- All the project files are [here](https://github.com/tf2029/FPGA-FM-radio). 
+- All the project files are [here](https://github.com/tf2029/FPGA-FM-radio)
 
-### Skills
+## Skills and Tools
 - MATLAB and Simulink
 - Vivado
 - Verilog and VHDL
@@ -67,7 +66,7 @@ I used this well known algorithm to demodulate the FM signal.  atan2(Q,I) was ca
 ![](/images/audio.png)
 The signal is still very noisy after demodulating, so some more filtering is needed. After demodulating the signal, the signal goes through a lowpass filter with a 10 kHz cutoff.  FM radio stations usually broadcast audio up to 15 kHz, so the 10 kHz cutoff preserves most of the audio. I found that decreasing the cutoff helped reduce static a bit.  Then the signal gets downsampled to 48 kHz, because the new signal is only at 15 kHz.  Lastly, the signal goes through a deemphasis filter to undo signal preemphasis.  FM radio stations in the US add a preemphasis filter to boost signals above 2.12 kHz, which helps reduce static at high frequencies. 
 
-### PWM Signals and Audio Output
+### PWM Signals and Speaker Output
 ![](/images/pwm.png)
 The FPGA board I used doesn't have a DAC, so the only way to get the audio out is modulating it with a PWM signal.  A 312.5 kHz PWM signal is generated with the duty cycle of the wave is scaled depending on the amplitude of the audio signal.  On the outside of the FPGA, I built a simple RC lowpass filter with a 23 kHz cutoff to smooth out the PWM pulses.  FINALLY, the signal goes through a simple amplifier built with an LM386 and speaker to play the audio out loud.
 
