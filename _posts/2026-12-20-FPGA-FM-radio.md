@@ -46,8 +46,8 @@ I used MATLAB and Simulink to design and simulate the system, and I used HDL cod
 2. Quadrature Mixer: the signal is multiplied by cos(2πft) and −sin(2πft) at the chosen station's frequency, shifting the station down to baseband and splitting it into I and Q signals
 3. Decimators: the I and Q signals are decimated and run through lowpass filters to reduce the sampling frequency to 625 kHz and to get rid of unwanted frequencies
 4. Demodulation: the phase angle of the signal is found using a CORDIC routine, and then the phase angle is differentiated to get the demodulate the FM signal
-5. Audio filtering: The resulting audio signal goes through a lowpass filter, then downsampled from 625 kHz to 48 kHz, and then through deemphasis filter to get rid of FM broadcast preemphasis
-6. Modulate to PWM: The audio signal is modulated to 312.5 kHz PWM wave using varying duty cycle
+5. Audio filtering: The resulting audio signal goes through a lowpass filter, then downsampled from 625 kHz to 48 kHz, and then through a deemphasis filter to get rid of FM broadcast preemphasis
+6. Modulate to PWM: The audio signal is modulated to a 312.5 kHz PWM signal using varying duty cycle
 
 In the design all the discrete-time filters are pipelined for better throughput and the design runs at 80 MHz with a WNS of 0.210 ns.  Before pipelining, my design wasn't even close to reaching 80 MHz with a WNS of 200 ns, so pipelining was very necessary here.  
 ### Quadrature Mixer
@@ -59,8 +59,13 @@ The decimator uses a 128 tap, 1 stage CIC filter, and a Hamming FIR lowpass filt
 ### Demodulation Using Phase and Derivative
 ![](/images/demod.png)
 
-I used this well known algorithm to demodulate the FM signal.  atan2(Q,I) was calculated using CORDIC, which is an algorithm that uses only addition and bit shifts, making it very fast on FPGA. Next, the phase has to be unwrapped, which converts a phase that constantly wrapped between -π and π into a smooth continuous phase.  Lastly, the derivative is calculated using a FIR difference filter and the gain is applied, resulting in a noisy audio signal. I suspect the audio signal was very noisy because the 1 bit ADC produces very sharp transitions, which introduces ringing and spikes to the signal.
+I used this well known algorithm to demodulate the FM signal.  atan2(Q,I) was calculated using CORDIC, which is an algorithm that uses only addition and bit shifts, making it very fast on FPGA. The resulting phase also has to be unwrapped, which converts a wrapped phase between -π and π into a smooth continuous phase.  Lastly, the derivative is calculated using a FIR difference filter and the gain is applied, resulting in a noisy audio signal. I suspect the audio signal was very noisy because the 1 bit ADC produces very sharp transitions, making the derivative unstable at those transitions.
 
-### Audio Output
+### Audio Filtering
 ![](/images/audio.png)
+After demodulating the signal, the signal goes through a lowpass filter with a 10 kHz cutoff.  FM radio stations usually broadcast audio up to 15 kHz, so the 10 kHz cutoff preserves most of the audio. I found that decreasing the cutoff helped reduce static a bit.  Then the signal gets downsampled to 48 kHz, because the new signal is only at 15 kHz.  Lastly, the signal goes through a deemphasis filter to undo signal preemphasis.  FM radio stations in the US add a preemphasis filter to boost signals above 2.12 kHz, which helps reduce static at high frequencies. 
+
+### PWM Signals and Audio Output
+![](/images/pwm.png)
+The FPGA board I used doesn't have a DAC, so the only way to get the audio out is modulating it with a PWM signal.  A 312.5 kHZ PWM signal is generated, well above 48 kHz, and the duty cycle of the wave is scaled depending on the amplitude of the audio signal.  On the outside of the FPGA, I built a simple RC lowpass filter with a cutoff of 23 kHz to smooth out the PWM pulses.  FINALLY, the signal goes through a simple amplifier I built with an LM386 and 8 ohm speaker and plays out loud.
 
