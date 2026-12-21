@@ -25,7 +25,7 @@ There are 3 main parts:
 
 ## Analog Front End
 ![](/images/frontend.png)
-The analog front end consists:
+The analog front end consists of:
 1. Antenna, a telescopic FM antenna
 2. Bandpass filter for the FM band (88-108 MHz)
 3. 20 dB amplifier
