@@ -21,7 +21,7 @@ Normally in a system like this you would use an ADC to digitize the RF signal. H
 ![](/images/lvds.png)
 
 ## Bandpass filter
-In this design I sampled at 80 MHz, which is undersampling the 88-108 MHz FM band.  At 80 MHz, the FM band fits into the 3rd Nyquist zone at 80-120 MHz.  For example, a 100 MHz signal sampled at 80 MHz will "fold" to 20 MHz, which falls below 40 MHz, satisfying the Nyquist frequency.  To achieve this, a bandpass filter is needed to stop the signals outside the FM band, or else they will interfere with the folded signal.  The filter also reduces other strong signals like AM radio or cellular towers.
+In this design I sampled at 80 MHz, which is undersampling the 88-108 MHz FM band.  At 80 MHz, the FM band fits into the 3rd Nyquist zone at 80-120 MHz.  For example, a 100 MHz signal sampled at 80 MHz will "fold" to 20 MHz, which falls below 40 MHz, which satisfies sampling theorem. To achieve this, a bandpass filter is needed to stop the signals outside the FM band, or else they will interfere with the folded signal.  The filter also reduces other strong signals like AM radio or cellular towers.
 ## Amplifier
 Because the signal from the antenna might be too weak for the FPGA input to detect, I used a 20 dB amplifier to boost the signal.  
 ## Balun
