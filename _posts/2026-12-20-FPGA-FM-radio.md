@@ -47,7 +47,7 @@ I used MATLAB and Simulink to design and simulate the system, and I used HDL cod
 1. **LVDS sampling**: the signal is digitized to a stream of 1's and 0's with an 80 MHz clock
 2. **Quadrature Mixer**: the signal is multiplied by cos(2πft) and −sin(2πft) at the chosen station's frequency, shifting the station down to baseband and splitting it into I and Q signals
 3. **Decimators**: the I and Q signals are decimated and run through lowpass filters to reduce the sampling frequency to 625 kHz and to get rid of unwanted frequencies
-4. **Demodulation**: the phase angle of the signal is found using a CORDIC routine, and then the phase angle is differentiated to get the demodulate the FM signal
+4. **Demodulation**: the phase angle of the signal is found with atan2 using CORDIC, and then the phase angle is differentiated to get the demodulated signal
 5. **Output filtering**: The resulting audio signal goes through a lowpass filter, then downsampled from 625 kHz to 48 kHz, and then through a deemphasis filter to get rid of FM broadcast preemphasis
 6. **Modulate to PWM**: The audio signal is modulated to a 312.5 kHz PWM signal using varying duty cycle
 
