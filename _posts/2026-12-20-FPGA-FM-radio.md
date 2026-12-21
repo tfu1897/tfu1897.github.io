@@ -2,6 +2,7 @@
 layout: post
 title: FPGA FM radio
 excerpt: Receiving FM radio stations on an FPGA
+image: /images/radio.png
 ---
 ![](/images/radio.png)
 
