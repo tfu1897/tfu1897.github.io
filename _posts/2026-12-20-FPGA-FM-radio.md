@@ -3,16 +3,16 @@ layout: post
 title: FPGA FM radio - Demodulating FM Broadcasts on an FPGA
 image: /images/IQplane.png
 ---
-![](/images/radio.png)
-I've recently been interested in digital signal processing and how FPGAs fit into that area, so I built this project to learn more about it. It demodulates FM broadcasts and plays the audio in real time using an FPGA, and can change stations using the buttons.  All the project files are [here](https://github.com/tf2029/FPGA-FM-radio).
 
-<iframe src="https://www.youtube.com/embed/HT5IvAEsgtI" title="FPGA FM radio demo" style="width: 100%; aspect-ratio: 16 / 9; border: 0;" allowfullscreen></iframe>
+I've recently been interested in digital signal processing and how FPGAs fit into that area, so I built this project to learn more about it. It demodulates FM broadcasts from 88-108 MHz and plays the audio in real time using an FPGA, and can change stations using the buttons.  I used the FPGA's differential signaling comparator to avoid using a high speed ADC, and made use of pipelining to close timing at 80 MHz. All the project files are [here](https://github.com/tf2029/FPGA-FM-radio).
 
 ## Skills used
 - MATLAB and Simulink
 - Vivado
 - Verilog and VHDL
 - RF circuit design
+
+<iframe src="https://www.youtube.com/embed/HT5IvAEsgtI" title="FPGA FM radio demo" style="width: 100%; aspect-ratio: 16 / 9; border: 0;" allowfullscreen></iframe>
 
 ## The Main Parts
 ![](/images/Diagram.png)
