@@ -46,7 +46,7 @@ I used MATLAB and Simulink to design and simulate the system, and I used HDL cod
 3. **Decimators**: the I and Q signals are decimated and run through lowpass filters to reduce the sampling frequency to 625 kHz and to get rid of unwanted frequencies
 4. **Demodulation**: the phase angle of the signal is found with atan2 using CORDIC, and then the phase angle is differentiated to get the demodulated signal
 5. **Output filtering**: The resulting audio signal goes through a lowpass filter, then downsampled from 625 kHz to 48 kHz, and then through a deemphasis filter to get rid of FM broadcast preemphasis
-6. **Modulate to PWM**: The audio signal is modulated to a 312.5 kHz PWM signal using varying duty cycle
+6. **Modulate to PWM**: The audio signal is modulated to a PWM signal using varying duty cycle
 
 In the design all the discrete-time filters are pipelined for better throughput and the design runs at 80 MHz with a WNS of 0.210 ns.  Before pipelining, my design wasn't even close to reaching 80 MHz with a WNS of 200 ns, so pipelining was very necessary here.  
 ### Quadrature Mixer
@@ -66,7 +66,7 @@ The signal is still very noisy after demodulating, so some more filtering is nee
 
 ### PWM Signals and Audio Output
 ![](/images/pwm.png)
-The FPGA board I used doesn't have a DAC, so the only way to get the audio out is modulating it with a PWM signal.  A 312.5 kHZ PWM signal is generated, well above 48 kHz, and the duty cycle of the wave is scaled depending on the amplitude of the audio signal.  On the outside of the FPGA, I built a simple RC lowpass filter with a cutoff of 23 kHz to smooth out the PWM pulses.  FINALLY, the signal goes through a simple amplifier I built with an LM386 and speaker and plays the audio out loud.
+The FPGA board I used doesn't have a DAC, so the only way to get the audio out is modulating it with a PWM signal.  A 312.5 kHz PWM signal is generated with the duty cycle of the wave is scaled depending on the amplitude of the audio signal.  On the outside of the FPGA, I built a simple RC lowpass filter with a 23 kHz cutoff to smooth out the PWM pulses.  FINALLY, the signal goes through a simple amplifier built with an LM386 and speaker to play the audio out loud.
 
 ## Conclusion
 I was able to receive stations up to 30 miles away with this setup, and it works beautifully with nearby stations with crystal clear audio.  I think the system is held back by the analog parts, especially the audio amplifier and the antenna, so in the future I would like to improve them.  The 1-bit sampling method could possibly used for other SDR purposes like a satellite receiver, or maybe for transmitting.
