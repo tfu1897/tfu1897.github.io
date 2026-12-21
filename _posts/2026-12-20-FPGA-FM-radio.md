@@ -3,7 +3,7 @@ layout: post
 title: FPGA FM radio
 excerpt: Receiving FM radio stations on an FPGA
 ---
-![](/images/404.jpg)
+![](/images/radio.png)
 
 I've recently been interested in digital signal processing and how FPGAs fit into that area, so I built this project to learn more about it. I demodulated FM broadcasts and played the audio in real time using an FPGA, and can change stations using the buttons.  All the project files are [here](https://github.com/tf2029/FPGA-FM-radio).
 
@@ -23,7 +23,7 @@ There are 3 main parts:
 ## Analog Front End
 ![](/images/frontend.png)
 The analog front end consists:
-1. Antenna
+1. Antenna, a telescopic FM antenna
 2. Bandpass filter for the FM band (88-108 MHz)
 3. 20 dB amplifier
 4. Balun
@@ -37,17 +37,17 @@ In this design I sampled at 80 MHz, which is undersampling the 88-108 MHz FM ban
 ### Amplifier
 Because the signal from the antenna might be too weak for the FPGA input to detect, I used a 20 dB amplifier to boost the signal.  
 ### Balun
-I designed a custom PCB in KiCad to hold the balun and plug into one of the FPGA PMOD connectors.  The balun converts an unbalanced RF signal into a balanced signal, which connects to a pair of LVDS pins on the FPGA. It also adds a +1.25V DC bias to protect the pins from negative voltage.  
+I designed a custom PCB in KiCad to hold the balun and plug into one of the FPGA PMOD connectors.  The balun converts an unbalanced RF signal into a balanced signal, which connects to a pair of LVDS pins on the FPGA. The PCB also adds a +1.25V DC bias to protect the pins from negative voltage.  There's also an RF limiter for extra protection.
 
 ## Digital Signal Processing
 I used MATLAB and Simulink to design and simulate the system, and I used HDL coder which implements DSP blocks in HDL. Here's how the system works:
 
-1. LVDS sampling: the signal is digitized to a stream of 1's and 0's with an 80 MHz clock
-2. Quadrature Mixer: the signal is multiplied by cos(2πft) and −sin(2πft) at the chosen station's frequency, shifting the station down to baseband and splitting it into I and Q signals
-3. Decimators: the I and Q signals are decimated and run through lowpass filters to reduce the sampling frequency to 625 kHz and to get rid of unwanted frequencies
-4. Demodulation: the phase angle of the signal is found using a CORDIC routine, and then the phase angle is differentiated to get the demodulate the FM signal
-5. Audio filtering: The resulting audio signal goes through a lowpass filter, then downsampled from 625 kHz to 48 kHz, and then through a deemphasis filter to get rid of FM broadcast preemphasis
-6. Modulate to PWM: The audio signal is modulated to a 312.5 kHz PWM signal using varying duty cycle
+1. **LVDS sampling**: the signal is digitized to a stream of 1's and 0's with an 80 MHz clock
+2. **Quadrature Mixer**: the signal is multiplied by cos(2πft) and −sin(2πft) at the chosen station's frequency, shifting the station down to baseband and splitting it into I and Q signals
+3. **Decimators**: the I and Q signals are decimated and run through lowpass filters to reduce the sampling frequency to 625 kHz and to get rid of unwanted frequencies
+4. **Demodulation**: the phase angle of the signal is found using a CORDIC routine, and then the phase angle is differentiated to get the demodulate the FM signal
+5. **Output filtering**: The resulting audio signal goes through a lowpass filter, then downsampled from 625 kHz to 48 kHz, and then through a deemphasis filter to get rid of FM broadcast preemphasis
+6. **Modulate to PWM**: The audio signal is modulated to a 312.5 kHz PWM signal using varying duty cycle
 
 In the design all the discrete-time filters are pipelined for better throughput and the design runs at 80 MHz with a WNS of 0.210 ns.  Before pipelining, my design wasn't even close to reaching 80 MHz with a WNS of 200 ns, so pipelining was very necessary here.  
 ### Quadrature Mixer
@@ -61,7 +61,7 @@ The decimator uses a 128 tap, 1 stage CIC filter, and a Hamming FIR lowpass filt
 
 I used this well known algorithm to demodulate the FM signal.  atan2(Q,I) was calculated using CORDIC, which is an algorithm that uses only addition and bit shifts, making it very fast on FPGA. The resulting phase also has to be unwrapped, which converts a wrapped phase between -π and π into a smooth continuous phase.  Lastly, the derivative is calculated using a FIR difference filter and the gain is applied, resulting in a noisy audio signal. I suspect the audio signal was very noisy because the 1 bit ADC produces very sharp transitions, making the derivative unstable at those transitions.
 
-### Audio Filtering
+### Output Filtering
 ![](/images/audio.png)
 The signal is still very noisy after demodulating, so some more filtering is needed. After demodulating the signal, the signal goes through a lowpass filter with a 10 kHz cutoff.  FM radio stations usually broadcast audio up to 15 kHz, so the 10 kHz cutoff preserves most of the audio. I found that decreasing the cutoff helped reduce static a bit.  Then the signal gets downsampled to 48 kHz, because the new signal is only at 15 kHz.  Lastly, the signal goes through a deemphasis filter to undo signal preemphasis.  FM radio stations in the US add a preemphasis filter to boost signals above 2.12 kHz, which helps reduce static at high frequencies. 
 
@@ -70,5 +70,5 @@ The signal is still very noisy after demodulating, so some more filtering is nee
 The FPGA board I used doesn't have a DAC, so the only way to get the audio out is modulating it with a PWM signal.  A 312.5 kHZ PWM signal is generated, well above 48 kHz, and the duty cycle of the wave is scaled depending on the amplitude of the audio signal.  On the outside of the FPGA, I built a simple RC lowpass filter with a cutoff of 23 kHz to smooth out the PWM pulses.  FINALLY, the signal goes through a simple amplifier I built with an LM386 and speaker and plays the audio out loud.
 
 ## Conclusion
-This project was a g
+I was able to receive stations up to 30 miles away with this setup, and it works beautifully with nearby stations with crystal clear audio.  I think the system is held back by the analog parts, especially the audio amplifier, so in the future I would like to improve it.  This project was a great introduction to DSP on FPGAs, and I learned a lot about both.
 
