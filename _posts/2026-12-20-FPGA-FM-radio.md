@@ -3,10 +3,13 @@ layout: post
 title: FPGA FM radio - Demodulating FM Broadcasts 
 image: /images/IQplane.png
 ---
+## Summary
+- Demodulates FM broadcasts from 88-108 MHz and plays the audio in real time, and can change stations
+- Eliminated need for high speed ADC with 1-bit direct RF sampling using the FPGA’s differential signaling comparator
+- DSP datapath on FPGA runs at 80 MHz using pipelining
+- All the project files are [here](https://github.com/tf2029/FPGA-FM-radio). 
 
-I've recently been interested in digital signal processing and how FPGAs fit into that area, so I built this project to learn more about it. It demodulates FM broadcasts from 88-108 MHz and plays the audio in real time, and can change stations using the buttons.  I used the FPGA's differential signaling comparator to avoid using a high speed ADC, and made use of pipelining to close timing at 80 MHz. All the project files are [here](https://github.com/tf2029/FPGA-FM-radio).
-
-## Skills used
+### Skills
 - MATLAB and Simulink
 - Vivado
 - Verilog and VHDL
@@ -70,4 +73,4 @@ The FPGA board I used doesn't have a DAC, so the only way to get the audio out i
 
 ## Conclusion
 I was able to receive stations up to 30 miles away with this setup, and it works beautifully with nearby stations with crystal clear audio.  I think the system is held back by the analog parts, especially the audio amplifier and the antenna, so in the future I would like to improve them.  The 1-bit RF sampling method could possibly be used for other SDR purposes like a satellite receiver, or maybe for transmitting.
-
+![](/images/radio.png)
