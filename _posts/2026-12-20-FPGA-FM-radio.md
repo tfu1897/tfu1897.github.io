@@ -5,7 +5,7 @@ excerpt: Receiving FM radio stations on an FPGA
 ---
 ![](/images/404.jpg)
 
-I've recently been interested in digital signal processing and how FPGAs fit into that area, so I built this project to learn more about it. I demodulated FM broadcasts and played the audio in real time using an FPGA, and can change stations using the buttons. 
+I've recently been interested in digital signal processing and how FPGAs fit into that area, so I built this project to learn more about it. I demodulated FM broadcasts and played the audio in real time using an FPGA, and can change stations using the buttons.  All the project files are [here](https://github.com/tf2029/FPGA-FM-radio).
 
 ## Skills used
 - MATLAB and Simulink
@@ -28,7 +28,7 @@ The analog front end consists:
 3. 20 dB amplifier
 4. Balun
 
-### Using Differential Signals as an ADC
+### Using Differential Inputs as an ADC
 Normally in a system like this you would use an ADC to digitize the RF signal. However ADC chips are expensive and would have added a lot of complexity. The FPGA's LVDS (differential signal) pins connect to a high speed comparator that behaves like a 1-bit ADC. It takes two differential signals as input, and outputs 1 or 0 depending on which signal has higher voltage.  This solution works for FM demodulation because it conserves the frequency of the signal. 
 ![](/images/lvds.png)
 
@@ -67,5 +67,8 @@ The signal is still very noisy after demodulating, so some more filtering is nee
 
 ### PWM Signals and Audio Output
 ![](/images/pwm.png)
-The FPGA board I used doesn't have a DAC, so the only way to get the audio out is modulating it with a PWM signal.  A 312.5 kHZ PWM signal is generated, well above 48 kHz, and the duty cycle of the wave is scaled depending on the amplitude of the audio signal.  On the outside of the FPGA, I built a simple RC lowpass filter with a cutoff of 23 kHz to smooth out the PWM pulses.  FINALLY, the signal goes through a simple amplifier I built with an LM386 and 8 ohm speaker and plays out loud.
+The FPGA board I used doesn't have a DAC, so the only way to get the audio out is modulating it with a PWM signal.  A 312.5 kHZ PWM signal is generated, well above 48 kHz, and the duty cycle of the wave is scaled depending on the amplitude of the audio signal.  On the outside of the FPGA, I built a simple RC lowpass filter with a cutoff of 23 kHz to smooth out the PWM pulses.  FINALLY, the signal goes through a simple amplifier I built with an LM386 and speaker and plays the audio out loud.
+
+## Conclusion
+This project was a g
 
