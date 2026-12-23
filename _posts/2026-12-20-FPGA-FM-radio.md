@@ -69,7 +69,7 @@ The signal is still very noisy after demodulating, so some more filtering is nee
 
 ### PWM Signals and Speaker Output
 ![](/images/pwm.png)
-The FPGA board I used doesn't have a DAC, so the only way to get the audio out is modulating it with a PWM signal.  A 312.5 kHz PWM signal is generated with the duty cycle of the wave is scaled depending on the amplitude of the audio signal.  On the outside of the FPGA, I built a simple RC lowpass filter with a 23 kHz cutoff to smooth out the PWM pulses.  FINALLY, the signal goes through a simple amplifier built with an LM386 and speaker to play the audio out loud.
+The FPGA board I used doesn't have a DAC, so the only way to get the audio out is modulating it with a PWM signal.  A 312.5 kHz PWM signal is generated, and the duty cycle of the wave is scaled depending on the amplitude of the audio signal.  On the outside of the FPGA, I built a simple RC lowpass filter with a 23 kHz cutoff to smooth out the PWM pulses.  FINALLY, the signal goes through a simple amplifier built with an LM386 and speaker to play the audio out loud.
 
 ## Conclusion
 I was able to clearly receive stations up to 30 miles away with this setup, with my record being 49 miles away.  I think the system is held back by the analog parts, especially the audio amplifier and the antenna, so in the future I would like to improve them.  The 1-bit RF sampling method could possibly be used for other SDR purposes like a satellite receiver, or maybe for transmitting.
