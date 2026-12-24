@@ -65,7 +65,7 @@ I used this well known algorithm to demodulate the FM signal.  atan2(Q,I) was ca
 
 ### Output Filtering
 ![](/images/audio.png)
-The signal is still very noisy after demodulating, so some more filtering is needed. After demodulating the signal, the signal goes through a lowpass filter with a 10 kHz cutoff.  FM radio stations usually broadcast audio up to 15 kHz, so the 10 kHz cutoff preserves most of the audio. I found that decreasing the cutoff helped reduce static a bit.  Then the signal gets downsampled to 48 kHz, because the new signal is only at 15 kHz.  Lastly, the signal goes through a deemphasis filter to undo signal preemphasis.  FM radio stations in the US add a preemphasis filter to boost signals above 2.12 kHz, which helps reduce static at high frequencies. 
+The signal is still very noisy after demodulating, so some more filtering is needed. After demodulating the signal, the signal goes through a lowpass filter with a 10 kHz cutoff.  FM radio stations usually broadcast audio up to 15 kHz, so the 10 kHz cutoff preserves most of the audio. I found that decreasing the cutoff helped reduce static a bit.  Then the signal gets downsampled to 48 kHz, because the new signal is only at 15 kHz.  Lastly, the signal goes through a deemphasis filter to undo signal preemphasis.  FM radio stations in the US add a preemphasis filter to boost signals above 2.12 kHz, which helps reduce static at high frequencies.  The preemphasis filter acts like a highpass filter, and the deemphasis filter acts like a lowpass filter.
 
 ### PWM Signals and Speaker Output
 ![](/images/pwm.png)
